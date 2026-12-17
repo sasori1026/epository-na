@@ -1,0 +1,105 @@
+<div class="min-h-screen flex flex-col">
+  <!-- Barra de herramientas superior (3 zonas, azul marino técnico #0F172A) -->
+  <header class="bg-[#0F172A] text-white border-b border-slate-800 sticky top-0 z-40 no-print">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-8">
+      <!-- Zona 1: Marca (1 elemento en una línea + ícono vectorial de viga/cercha) -->
+      <button
+        type="button"
+        (click)="state.activeView.set('calculator')"
+        class="inline-flex items-center gap-2.5 text-base font-bold tracking-tight text-white whitespace-nowrap shrink-0 cursor-pointer"
+      >
+        <svg viewBox="0 0 36 36" class="w-7 h-7 shrink-0" fill="none" aria-hidden="true">
+          <rect x="3" y="6" width="30" height="5" fill="#2563EB" stroke="#93C5FD" stroke-width="1.2" />
+          <path d="M5 11v19M18 11v19M31 11v19M5 25l13-14 13 14M3 30h30" stroke="#E2E8F0" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+        <span>FormaLosa</span>
+      </button>
+
+      <!-- Zona 2: enlaces de navegación limpios en una sola línea -->
+      <nav class="hidden md:flex items-center gap-5 text-sm font-medium" aria-label="Navegación principal">
+        @for (item of navItems; track item.id) {
+          <button
+            type="button"
+            (click)="state.activeView.set(item.id)"
+            class="py-1 border-b-2 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            [class.border-[#2563EB]]="state.activeView() === item.id"
+            [class.text-white]="state.activeView() === item.id"
+            [class.border-transparent]="state.activeView() !== item.id"
+            [class.text-slate-300]="state.activeView() !== item.id"
+            [class.hover:text-white]="state.activeView() !== item.id"
+          >
+            {{ item.label }}
+          </button>
+        }
+      </nav>
+
+      <!-- Zona 3: 1 acción primaria -->
+      <div class="flex items-center shrink-0">
+        <button
+          type="button"
+          (click)="printReport()"
+          class="inline-flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-semibold text-white bg-[#2563EB] hover:bg-blue-700 border border-blue-500 rounded-lg transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+        >
+          <mat-icon class="!text-[16px] !w-[16px] !h-[16px]">print</mat-icon>
+          <span>Imprimir PDF</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Navegación compacta para móvil -->
+    <nav class="md:hidden border-t border-slate-800 px-3 py-1.5 flex items-center gap-1 overflow-x-auto" aria-label="Navegación móvil">
+      @for (item of navItems; track item.id) {
+        <button
+          type="button"
+          (click)="state.activeView.set(item.id)"
+          class="px-3 py-1 text-xs font-medium rounded-md whitespace-nowrap shrink-0"
+          [class.bg-slate-800]="state.activeView() === item.id"
+          [class.text-white]="state.activeView() === item.id"
+          [class.text-slate-400]="state.activeView() !== item.id"
+        >
+          {{ item.label }}
+        </button>
+      }
+    </nav>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="flex-1">
+    @switch (state.activeView()) {
+      @case ('calculator') {
+        <app-calculator-view />
+      }
+      @case ('editor') {
+        <app-plan-editor />
+      }
+      @case ('cutoffs') {
+        <app-cutoff-reuse-view />
+      }
+      @case ('dashboard') {
+        <app-rotation-dashboard-view />
+      }
+      @case ('catalog') {
+        <app-catalog-sheets-view />
+      }
+      @case ('ai') {
+        <app-ai-assistant-view />
+      }
+    }
+  </main>
+
+  <!-- Pie de página sobrio -->
+  <footer class="border-t border-slate-200 bg-white/80 py-3 px-6 text-center text-[11px] text-slate-500 no-print">
+    FormaLosa · Cálculo de Cargas y Chequeo de Formaletería (Cimbra) · Verificar siempre con las normas vigentes (ACI 347 / NSR-10) y catálogos del fabricante en obra.
+  </footer>
+
+  <!-- Toast de confirmación -->
+  @if (state.toastMessage(); as msg) {
+    <div
+      role="status"
+      class="fixed bottom-5 right-5 z-50 bg-[#0F172A] text-white text-xs font-medium px-4 py-2.5 rounded-lg shadow-lg border border-slate-700 flex items-center gap-2 no-print"
+    >
+      <mat-icon class="!text-[16px] !w-[16px] !h-[16px] text-[#10B981]">check_circle</mat-icon>
+      <span>{{ msg }}</span>
+    </div>
+  }
+</div>

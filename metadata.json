@@ -1,0 +1,6 @@
+{
+  "name": "FormaLosa",
+  "description": "Cálculo de cargas, chequeo estructural de formaletería (cimbra) y trazado vectorial de vigas primarias, secundarias y torres sobre planos de planta.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
